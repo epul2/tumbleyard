@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — build it, break it</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2c2417; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(44, 36, 23, 0.92); border: 1px solid #57452a; border-radius: 10px;
+    padding: 6px 8px; color: #fff7e8; z-index: 10; max-width: 98vw; flex-wrap: wrap; justify-content: center;
+  }
+  /* One fixed stack at the top: the mode row always sits below the
+   * tool row, however many rows the tools wrap into. A fixed top:60px
+   * on the mode row overlapped the tools' second row. */
+  #top { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 10; max-width: 98vw; }
+  #modebar { padding: 4px 8px; }
+  #statusbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 8px; font-size: 13px; }
+  .bar button {
+    font: inherit; font-size: 13px; font-weight: 600; color: #fff7e8;
+    background: #4a3a22; border: 1px solid #6b5636; border-radius: 7px;
+    padding: 6px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .bar button:hover { background: #5d4a2b; }
+  .bar button.active { background: #ffb03a; color: #2c2417; border-color: #ffb03a; }
+  .bar button:disabled { opacity: 0.45; cursor: default; }
+  .bar .sep { width: 1px; height: 24px; background: #57452a; margin: 0 2px; }
+  .bar label { font-size: 12px; color: #d8c9a8; display: flex; align-items: center; gap: 4px; }
+  .bar input[type="range"] { width: 90px; accent-color: #ffb03a; }
+  #mode-title { font-weight: 700; }
+  #mode-hint { color: #d8c9a8; }
+  #mode-stats { font-weight: 700; color: #ffb03a; }
+  kbd { background: #57452a; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Tumbleyard: a physics sandbox. Build bridges, towers and vehicles from beams, crates, wheels and ropes, then test them until they collapse."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="top">
+<div class="bar" id="toolbar" role="toolbar" aria-label="Build tools">
+  <button data-tool="beam" class="active" title="Drag to place a beam (1)">Beam <kbd>1</kbd></button>
+  <button data-tool="box" title="Click to drop a crate (2)">Crate <kbd>2</kbd></button>
+  <button data-tool="ball" title="Click to drop a boulder (3)">Boulder <kbd>3</kbd></button>
+  <button data-tool="wheel" title="Click to drop a wheel (4)">Wheel <kbd>4</kbd></button>
+  <button data-tool="rope" title="Drag from a joint to hang a rope (5)">Rope <kbd>5</kbd></button>
+  <button data-tool="anchor" title="Click to pin an anchor (6)">Anchor <kbd>6</kbd></button>
+  <button data-tool="eraser" title="Click a part to remove it (7)">Eraser <kbd>7</kbd></button>
+  <button data-tool="wreck" title="Demolition: click to drop a wrecking ball">Wrecking Ball</button>
+  <span class="sep"></span>
+  <button id="btn-test" title="Drive the cart across your bridge">Test Cart</button>
+  <button id="btn-pause" title="Pause or resume (Space)">Pause</button>
+  <button id="btn-clear" title="Reset the yard (C)">Clear</button>
+  <button id="btn-sound" title="Mute or unmute sound">Sound: On</button>
+  <span class="sep"></span>
+  <label>Gravity <input id="gravity" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+  <label>Wind <input id="wind" type="range" min="-400" max="400" step="20" value="0"></label>
+</div>
+
+<div class="bar" id="modebar" role="toolbar" aria-label="Game mode">
+  <button data-mode="free" class="active">Free Play</button>
+  <button data-mode="bridge">Bridge the Gap</button>
+  <button data-mode="tower">Tower High</button>
+  <button data-mode="demo">Demolition</button>
+</div>
+</div>
+
+<div class="bar" id="statusbar">
+  <span id="mode-title">Free Play</span>
+  <span id="mode-hint">Build anything.</span>
+  <span id="mode-stats"></span>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
