@@ -471,10 +471,12 @@ export function createRenderer(canvas) {
       ctx.shadowBlur = 12;
       ctx.fillStyle = b.good ? '#46c26a' : '#ffb03a';
       ctx.fillText(b.text, FIELD.width / 2, 230);
-      ctx.shadowBlur = 0;
+      // The shadow stays on for the sub-text too: clearing it before
+      // this line leaves the sub-text flat against the sky.
       ctx.font = 'bold 20px ' + FONT;
       ctx.fillStyle = '#fff7e8';
       ctx.fillText(b.sub ?? '', FIELD.width / 2, 266);
+      ctx.shadowBlur = 0;
       ctx.restore();
     }
   }

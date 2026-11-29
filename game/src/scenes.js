@@ -49,7 +49,12 @@ function buildTruss(parts) {
  *  banner and its rubble span 430 px of height and both must fit. */
 const SHOT_CAMERAS = {
   bridge: { cx: 640, cy: 615, zoom: 1.9, fx: 0.5, fy: 0.62 },
-  collapse: { cx: 600, cy: 520, zoom: 1.6, fx: 0.5, fy: 0.55 },
+  // The collapse camera is pulled back on purpose: the toolbar covers
+  // the top ~170 px of the shot, so at zoom 1.6 the tower line
+  // (y=210) hid behind it and its label fell off-screen left, while
+  // the ground (y=620) still had to stay in frame. At zoom 1.35 the
+  // line and its label sit below the toolbar and the ground is visible.
+  collapse: { cx: 520, cy: 380, zoom: 1.35, fx: 0.5, fy: 0.55 },
   flight: { cx: 310, cy: 370, zoom: 2.1, fx: 0.5, fy: 0.55 },
   demo: { cx: 690, cy: 405, zoom: 1.4, fx: 0.5, fy: 0.57 },
 };
